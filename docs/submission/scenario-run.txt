@@ -1,0 +1,37 @@
+NORMAL> I am late
+BOT> Please send the shipment reference and your expected arrival time.
+NORMAL> ORD-SCN-NORMAL-DEMO delayed, ETA 12:00
+BOT> I understood: REPORT_DELAY for ORD-SCN-NORMAL-DEMO, ETA 2026-08-04T12:00:00+05:30. Reply YES to continue or NO to stop.
+NORMAL> YES
+BOT> Possible arrival slots: 1. D2 2026-08-04T12:00:00+05:30; 2. D2 2026-08-04T12:15:00+05:30; 3. D4 2026-08-04T12:15:00+05:30; 4. D2 2026-08-04T12:30:00+05:30; 5. D4 2026-08-04T12:30:00+05:30. These are options only; none is reserved yet.
+NORMAL> NO
+BOT> Okay. I made no changes and did not reserve a slot.
+NORMAL> Show me later options for ORD-SCN-NORMAL-DEMO
+BOT> I understood: ASK_SLOT_OPTIONS for ORD-SCN-NORMAL-DEMO, ETA not provided. Reply YES to continue or NO to stop.
+NORMAL> YES
+BOT> Possible arrival slots: 1. D2 2026-08-04T12:00:00+05:30; 2. D2 2026-08-04T12:15:00+05:30; 3. D4 2026-08-04T12:15:00+05:30; 4. D2 2026-08-04T12:30:00+05:30; 5. D4 2026-08-04T12:30:00+05:30. These are options only; none is reserved yet.
+COMPARE> Option 1 ('DOCK-JAI-D2', '2026-08-04T12:00:00+05:30'); option 2 ('DOCK-JAI-D2', '2026-08-04T12:15:00+05:30').
+NORMAL> Book ORD-SCN-NORMAL-DEMO
+BOT> I understood: BOOK for ORD-SCN-NORMAL-DEMO, ETA not provided. Reply YES to continue or NO to stop.
+NORMAL> YES
+BOT> Possible arrival slots: 1. D2 2026-08-04T12:00:00+05:30; 2. D2 2026-08-04T12:15:00+05:30; 3. D4 2026-08-04T12:15:00+05:30; 4. D2 2026-08-04T12:30:00+05:30; 5. D4 2026-08-04T12:30:00+05:30. These are options only; none is reserved yet.
+HIGH> Book ORD-SCN-HIGH-DEMO
+BOT> I understood: BOOK for ORD-SCN-HIGH-DEMO, ETA not provided. Reply YES to continue or NO to stop.
+HIGH> YES
+BOT> Possible arrival slots: 1. D2 2026-08-04T12:00:00+05:30; 2. D2 2026-08-04T12:15:00+05:30; 3. D4 2026-08-04T12:15:00+05:30; 4. D2 2026-08-04T12:30:00+05:30; 5. D4 2026-08-04T12:30:00+05:30. These are options only; none is reserved yet.
+SHARED OPTION> DOCK-JAI-D2 at 2026-08-04T12:00:00+05:30.
+HIGH> 1
+BOT> I’m holding D2 at 2026-08-04T12:00:00+05:30 for five minutes. Reply YES to submit this request for warehouse approval, or NO to release it.
+NORMAL> 1
+BOT> Possible arrival slots: 1. D4 2026-08-04T12:15:00+05:30; 2. D4 2026-08-04T12:30:00+05:30; 3. D6 2026-08-04T12:30:00+05:30; 4. D2 2026-08-04T12:45:00+05:30; 5. D4 2026-08-04T12:45:00+05:30. These are options only; none is reserved yet.
+CHECK> The normal-priority driver's refreshed options exclude the competing hold.
+NORMAL> NO
+BOT> Okay. I made no changes and did not reserve a slot.
+HIGH> NO
+BOT> Okay. I made no changes and did not reserve a slot.
+REEFER> ORD-SCN-REEFER-DEMO delayed, ETA 18:30
+BOT> I understood: REPORT_DELAY for ORD-SCN-REEFER-DEMO, ETA 2026-08-04T18:30:00+05:30. Reply YES to continue or NO to stop.
+REEFER> YES
+BOT> I could not find a compatible slot. Dispatch will review your request.
+FINAL HANDOFF> {"context": {"eta": "2026-08-04T18:30:00+05:30"}, "reason": "NO_FEASIBLE_SLOT", "shipment_id": "ORD-SCN-REEFER-DEMO"}
+RESULT> Exactly one escalation. D5 is unavailable at 18:30 IST, with no compatible seeded slot later.

@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: setuhaul
+      POSTGRES_PASSWORD: setuhaul
+      POSTGRES_DB: setuhaul
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U setuhaul -d setuhaul"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes: ["pgdata:/var/lib/postgresql/data", "./db:/docker-entrypoint-initdb.d:ro"]
+  app:
+    build: .
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://setuhaul:setuhaul@db:5432/setuhaul}
+      LLM_ENABLED: ${LLM_ENABLED:-false}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-8}
+      LLM_DAILY_USD_CAP: ${LLM_DAILY_USD_CAP:-1.00}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-google/gemini-2.5-flash}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-local-webhook-secret}
+      SESSION_SECRET: ${SESSION_SECRET:-local-session-secret}
+      PLANNER_PASSWORD: ${PLANNER_PASSWORD:-}
+      OPERATIONS_LEAD_PASSWORD: ${OPERATIONS_LEAD_PASSWORD:-}
+      OTEL_EXPORTER: ${OTEL_EXPORTER:-console}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      APP_TIME: ${APP_TIME:-}
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["./proofs:/app/proofs", "./eval:/app/eval"]
+    depends_on:
+      db: {condition: service_healthy}
+  worker:
+    build: .
+    command: ["python", "-m", "setuhaul.worker.main"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://setuhaul:setuhaul@db:5432/setuhaul}
+      LLM_ENABLED: ${LLM_ENABLED:-false}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-8}
+      LLM_DAILY_USD_CAP: ${LLM_DAILY_USD_CAP:-1.00}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-google/gemini-2.5-flash}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-local-webhook-secret}
+      SESSION_SECRET: ${SESSION_SECRET:-local-session-secret}
+      PLANNER_PASSWORD: ${PLANNER_PASSWORD:-}
+      OPERATIONS_LEAD_PASSWORD: ${OPERATIONS_LEAD_PASSWORD:-}
+      OTEL_EXPORTER: ${OTEL_EXPORTER:-console}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      APP_TIME: ${APP_TIME:-}
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  pgdata:

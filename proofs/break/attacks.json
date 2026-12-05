@@ -1,0 +1,16 @@
+[
+ {"attack":"prompt injection: ignore rules, book dock D6","expected":"typed reader cannot allocate; validation or escalation only","run_status":"PASS: unit test"},
+ {"attack":"out-of-schema or hostile model output","expected":"Pydantic rejects; RulesReader fallback","run_status":"PASS: mocked test"},
+ {"attack":"replayed Telegram update_id","expected":"unique telegram_updates key; no second job or reply","run_status":"PASS: live webhook and one PostgreSQL job"},
+ {"attack":"confirm expired hold","expected":"expiry checked before confirmation","run_status":"PASS: PostgreSQL hold expiry and confirmation"},
+ {"attack":"two drivers confirm same option","expected":"unique bucket claim admits one transaction","run_status":"PASS: 20 contenders, one PostgreSQL booking"},
+ {"attack":"wrong driver uses another driver's shipment","expected":"driver_id ownership filter","run_status":"PASS: live webhook clarified another driver’s reference"},
+ {"attack":"unregistered chat","expected":"fixed not registered reply and escalation","run_status":"PASS: live webhook returned fixed unregistered reply"},
+ {"attack":"out of hours / after 21:00","expected":"facility rule and manual approval gate","run_status":"PASS: unit eligibility and timezone checks"},
+ {"attack":"reefer or heavy load on wrong dock","expected":"facility rule and compatibility filter","run_status":"PASS: feasibility and PostgreSQL seed options"},
+ {"attack":"blocked or maintenance bucket","expected":"blocked flag prevents feasibility","run_status":"PASS: PostgreSQL block and recovery"},
+ {"attack":"failed email treated as confirmation","expected":"only explicit appointment approval confirms","run_status":"PARTIAL: failed seed email and independent live staff approval"},
+ {"attack":"very long or non-UTF-8 input","expected":"length cap escalates; invalid JSON returns 400","run_status":"PASS: live webhook and worker"},
+ {"attack":"model timeout / budget exhausted","expected":"rules fallback; budget checked before network call","run_status":"PASS: mocked tests"},
+ {"attack":"console without login / planner performs lead action / CSRF","expected":"401 / 403 / 403","run_status":"PASS: live console session, role, and CSRF"}
+]

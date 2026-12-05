@@ -1,0 +1,62 @@
+from . import __name__ as _unused
+
+TEXT = {
+    "en": {
+        "readback": "I understood: {intent} for {reference}, ETA {eta}. Reply YES to continue or NO to stop.",
+        "clarify": "Please send the shipment reference and your expected arrival time.",
+        "escalate": "I’m sending this to dispatch for a person to review. No slot has been booked.",
+        "not_registered": "This chat is not registered. Please contact dispatch.",
+        "options": "Possible arrival slots: {options}. These are options only; none is reserved yet.",
+        "no_slot": "I could not find a compatible slot. Dispatch will review your request.",
+        "expired": "That temporary slot hold expired. Ask for current options to continue.",
+        "cancelled_shipment": "This shipment is cancelled. Please contact dispatch; no slot can be changed.",
+        "hold_confirmation": "I’m holding {dock} at {start} for five minutes. Reply YES to submit this request for warehouse approval, or NO to release it.",
+        "pending_warehouse": "Your request is with the warehouse for review. It is not confirmed until staff approves it.",
+        "status": "Shipment {reference}: {status}. Appointment: {appointment}.",
+        "cancel_done": "The appointment was cancelled and its capacity released.",
+        "confirmed": "Your appointment for {reference} is confirmed at {dock}, {start}.",
+        "rejected": "The requested slot for {reference} was not approved. Any existing appointment is unchanged. Contact dispatch for help.",
+        "replanned_pending": "The requested slot for {reference} moved to {dock}, {start}. It is still waiting for warehouse approval.",
+        "stopped": "Okay. I made no changes and did not reserve a slot.",
+    },
+    "hi": {
+        "readback": "मैंने समझा: {reference} के लिए {intent}, ETA {eta}। आगे बढ़ने के लिए YES या रुकने के लिए NO भेजें।",
+        "clarify": "कृपया शिपमेंट रेफरेंस और पहुँचने का अनुमानित समय भेजें।",
+        "escalate": "मैं इसे डिस्पैच टीम के पास भेज रहा हूँ। अभी कोई स्लॉट बुक नहीं हुआ है।",
+        "not_registered": "यह चैट पंजीकृत नहीं है। कृपया डिस्पैच से संपर्क करें।",
+        "options": "संभावित स्लॉट: {options}। ये केवल विकल्प हैं; अभी कोई आरक्षित नहीं है।",
+        "no_slot": "उपयुक्त स्लॉट नहीं मिला। डिस्पैच टीम अनुरोध देखेगी।",
+        "expired": "अस्थायी स्लॉट होल्ड समाप्त हो गया। आगे बढ़ने के लिए नए विकल्प माँगें।",
+        "cancelled_shipment": "यह शिपमेंट रद्द है। कृपया डिस्पैच से संपर्क करें; स्लॉट में बदलाव नहीं किया जा सकता।",
+        "hold_confirmation": "मैं {start} पर {dock} पाँच मिनट के लिए रोक रहा हूँ। वेयरहाउस समीक्षा भेजने के लिए YES या रोक हटाने के लिए NO भेजें।",
+        "pending_warehouse": "आपका अनुरोध वेयरहाउस समीक्षा में है। स्टाफ की मंज़ूरी तक यह पुष्टि नहीं है।",
+        "status": "शिपमेंट {reference}: {status}। अपॉइंटमेंट: {appointment}।",
+        "cancel_done": "अपॉइंटमेंट रद्द हुआ और क्षमता खाली कर दी गई।",
+        "confirmed": "{reference} के लिए आपका अपॉइंटमेंट {start} पर {dock} में पक्का है।",
+        "rejected": "{reference} के लिए अनुरोधित स्लॉट मंज़ूर नहीं हुआ। आपका मौजूदा अपॉइंटमेंट नहीं बदला है। मदद के लिए डिस्पैच से संपर्क करें।",
+        "replanned_pending": "{reference} का अनुरोधित स्लॉट बदलकर {dock}, {start} हो गया है। यह अभी वेयरहाउस मंज़ूरी की प्रतीक्षा में है।",
+        "stopped": "ठीक है। कोई बदलाव नहीं किया और स्लॉट आरक्षित नहीं हुआ।",
+    },
+    "hinglish": {
+        "readback": "Maine samjha: {reference} ke liye {intent}, ETA {eta}. Aage ke liye YES, rokne ke liye NO bhejein.",
+        "clarify": "Shipment reference aur expected arrival time bhejein.",
+        "escalate": "Main request dispatch ko bhej raha hoon. Abhi koi slot book nahi hua.",
+        "not_registered": "Yeh chat registered nahi hai. Dispatch se contact karein.",
+        "options": "Possible slots: {options}. Yeh sirf options hain; abhi reserve nahi hue.",
+        "no_slot": "Compatible slot nahi mila. Dispatch request review karega.",
+        "expired": "Temporary slot hold expire ho gaya. Continue karne ke liye naye options maangein.",
+        "cancelled_shipment": "Yeh shipment cancel hai. Dispatch se contact karein; slot change nahi ho sakta.",
+        "hold_confirmation": "{start} par {dock} paanch minute ke liye hold hai. Warehouse approval ke liye YES, release ke liye NO bhejein.",
+        "pending_warehouse": "Request warehouse review mein hai. Staff approval se pehle confirmed nahi hai.",
+        "status": "Shipment {reference}: {status}. Appointment: {appointment}.",
+        "cancel_done": "Appointment cancel hua aur capacity release kar di gayi.",
+        "confirmed": "{reference} ka appointment {start} par {dock} mein confirm hai.",
+        "rejected": "{reference} ka requested slot approve nahi hua. Existing appointment mein badlav nahi hua. Help ke liye dispatch se contact karein.",
+        "replanned_pending": "{reference} ka requested slot {dock}, {start} par shift hua hai. Abhi warehouse approval pending hai.",
+        "stopped": "Theek hai. Koi badlav nahi kiya aur slot reserve nahi hua.",
+    },
+}
+
+
+def render(key: str, language: str = "en", **data) -> str:
+    return TEXT.get(language, TEXT["en"])[key].format(**data)

@@ -1,0 +1,39 @@
+A1: active bookings in distinct slots overlap when unload duration is counted.
+dock_id,booking_a,booking_b,start_a_ist,start_b_ist,end_a_utc,end_b_utc
+DOCK-JAI-D1,APT1014A,APT1017,2026-08-04T11:00:00+05:30,2026-08-04T12:00:00+05:30,2026-08-04 06:45:00,2026-08-04 07:20:00
+DOCK-JAI-D2,APT1002,APT1004,2026-08-04T08:00:00+05:30,2026-08-04T09:00:00+05:30,2026-08-04 03:40:00,2026-08-04 04:30:00
+
+A2: active bookings also overlap operational outages.
+appointment_id,dock_id,dock_event_id,event_type,event_start_ts,event_end_ts
+APT1002,DOCK-JAI-D2,DEVT003,CAPACITY_REDUCTION,2026-08-04T08:00:00+05:30,2026-08-04T09:20:00+05:30
+APT1004,DOCK-JAI-D2,DEVT003,CAPACITY_REDUCTION,2026-08-04T08:00:00+05:30,2026-08-04T09:20:00+05:30
+APT1005,DOCK-JAI-D3,DEVT001,BREAKDOWN,2026-08-04T09:15:00+05:30,2026-08-04T13:00:00+05:30
+
+A3: an unresolved thread can match multiple shipments for the same driver.
+chat_message_id,thread_id,driver_id,shipment_id,order_reference,destination_facility_id
+MSG016,THR010,DRV004,SHP1004,ORD-260804-004,FAC-JAI-01
+MSG016,THR010,DRV004,SHP1020,ORD-260804-020,FAC-JAI-01
+
+A4: ETA revisions and low-confidence evidence mean the planned time is insufficient.
+shipment_id,original_eta_ts,eta_update_id,source_type,declared_eta_ts,confidence_code,created_at
+SHP1006,2026-08-04T10:20:00+05:30,ETA005,DRIVER_DECLARED,2026-08-04T10:50:00+05:30,MEDIUM,2026-08-04T08:50:00+05:30
+SHP1006,2026-08-04T10:20:00+05:30,ETA006,DRIVER_DECLARED,2026-08-04T11:20:00+05:30,HIGH,2026-08-04T09:35:00+05:30
+SHP1017,2026-08-04T12:15:00+05:30,ETA012,DRIVER_DECLARED,2026-08-04T12:45:00+05:30,LOW,2026-08-04T09:55:00+05:30
+
+A5: the refrigerated shipment arrives during a block on its compatible dock.
+shipment_id,effective_eta_ts,dock_id,dock_event_id,event_end_ts
+SHP1015,2026-08-04T18:30:00+05:30,DOCK-JAI-D5,DEVT002,2026-08-04T22:00:00+05:30
+
+A6: notification failure and a missing fallback address are separate operational gaps.
+issue,record_id,reference
+failed_delivery,OM004,SHP1015
+missing_email,CON005,FAC-GGN-01
+
+A7: duplicated messages and exceptions must not trigger another operational action.
+layer,record_id,thread_id
+chat_message,MSG015,THR009
+driver_exception,EXC009,THR009
+
+A8: snapshot coverage and source schema are evidence of the prototype inputs.
+facilities,docks,shipments,first_slot_date_ist,last_slot_date_ist,source_tables
+2,9,21,2026-08-04,2026-08-04,18
